@@ -2,70 +2,124 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>RuangTutor — Booking Mentor & Kelas Privat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangTutor — Platform Booking Mentor & Kelas Privat Mahasiswa</title>
+  <meta name="description" content="Cari mentor privat terbaik untuk Web Dev, Algoritma, SQL, Kalkulus, UI/UX, dan Bahasa Inggris. Jadwal real-time, online & offline, pembayaran non-tunai." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Top Presenter / Prototype Control Bar (Memudahkan demo UAS) -->
-  <div class="proto-bar" id="proto-bar">
-    <div class="proto-bar-inner">
-      <div class="proto-brand">
-        <span class="proto-dot" id="proto-status-dot"></span>
-        <span class="proto-title">RuangTutor <b>Prototype</b></span>
+  <!-- Sticky App Navbar -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="nav-brand" type="button" aria-label="Beranda RuangTutor">
+        <span class="brand-mark">R</span>
+        <span class="brand-text">
+          <strong>RuangTutor</strong>
+          <small>Kelas Privat Mahasiswa</small>
+        </span>
+      </button>
+
+      <div class="topbar-search" role="search">
+        <span class="search-ico" id="tb-search-ico"></span>
+        <input type="text" id="global-search" placeholder="Cari mentor, mata kuliah, atau topik..." autocomplete="off" />
       </div>
-      <div class="proto-pills" id="proto-pills">
-        <button class="proto-pill" data-action="jump" data-screen="home">Home</button>
-        <button class="proto-pill" data-action="jump" data-screen="search">Cari Mentor</button>
-        <button class="proto-pill" data-action="jump" data-screen="detail" data-id="m1">Detail</button>
-        <button class="proto-pill" data-action="jump" data-screen="checkout">Checkout</button>
-        <button class="proto-pill" data-action="jump" data-screen="bookings">Booking</button>
-        <button class="proto-pill" data-action="jump" data-screen="profile">Profil</button>
-        <button class="proto-pill proto-accent" data-action="open-flow">User Flow 1–9</button>
-        <button class="proto-pill proto-accent" data-action="open-ux">UX Case Study</button>
-        <button class="proto-pill proto-toggle" id="proto-mode-toggle" data-action="toggle-auth">Mode: Guest</button>
-      </div>
-    </div>
-  </div>
 
-  <!-- Toast / Snackbar Notification (Atas Layar) -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
-  <!-- Mobile Web Frame (max-width: 420px) -->
-  <div class="viewport-stage">
-    <div id="app-root" class="mobile-frame">
-      <!-- Dynamic screen content rendered by app.js -->
-      <main id="screen-content" class="screen-content"></main>
-
-      <!-- Bottom Navigation Bar (Sticky) -->
-      <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama">
-        <button class="nav-item active" data-nav="home">
-          <span class="nav-icon" id="nav-icon-home"></span>
-          <span class="nav-label">Home</span>
-        </button>
-        <button class="nav-item" data-nav="bookings">
-          <span class="nav-icon-wrap">
-            <span class="nav-icon" id="nav-icon-bookings"></span>
-            <span class="nav-badge hidden" id="nav-booking-badge">0</span>
-          </span>
-          <span class="nav-label">Booking</span>
-        </button>
-        <button class="nav-item" data-nav="profile">
-          <span class="nav-icon" id="nav-icon-profile"></span>
-          <span class="nav-label">Profile</span>
+      <nav class="topbar-nav" aria-label="Menu utama">
+        <button class="tnav-btn active" data-route="home">Beranda</button>
+        <button class="tnav-btn" data-route="explore">Cari Mentor</button>
+        <button class="tnav-btn" data-route="promos">Promo</button>
+        <button class="tnav-btn" data-route="bookings">
+          Jadwal <span class="nav-count hidden" id="tb-booking-count">0</span>
         </button>
       </nav>
 
-      <!-- Overlay Backdrop + Containers (Bottom Sheet / Modal / Drawer) -->
-      <div id="overlay-backdrop" class="overlay-backdrop hidden"></div>
-      <div id="bottom-sheet" class="bottom-sheet hidden" role="dialog" aria-modal="true"></div>
-      <div id="modal-dialog" class="modal-dialog hidden" role="dialog" aria-modal="true"></div>
-      <div id="drawer-panel" class="drawer-panel hidden" role="dialog" aria-modal="true"></div>
+      <div class="topbar-actions">
+        <button class="wallet-pill" id="tb-wallet-btn" type="button" title="Dompet Belajar">
+          <span class="wallet-dot"></span>
+          <span id="tb-wallet-text">Saldo</span>
+        </button>
+        <button class="icon-btn" id="tb-notif-btn" type="button" aria-label="Notifikasi">
+          <span id="tb-bell-ico"></span>
+          <span class="notif-dot hidden" id="tb-notif-dot"></span>
+        </button>
+        <button class="user-btn" id="tb-user-btn" type="button">
+          <span class="user-avatar-sm" id="tb-user-avatar"></span>
+          <span class="user-btn-label" id="tb-user-label">Masuk</span>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main" class="app-main"></main>
+
+  <!-- Clean Minimal Footer -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark sm">R</span>
+          <strong>RuangTutor</strong>
+        </div>
+        <p class="footer-desc">Platform bimbingan belajar & kelas privat mahasiswa secara online maupun offline dengan jadwal real-time.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Layanan</h4>
+          <button type="button" data-route="explore">Cari Mentor</button>
+          <button type="button" data-route="promos">Promo & Voucher</button>
+          <button type="button" data-route="bookings">Jadwal Saya</button>
+        </div>
+        <div>
+          <h4>Akun</h4>
+          <button type="button" data-route="profile">Profil & Dompet</button>
+          <button type="button" id="footer-auth-btn">Masuk / Daftar</button>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 RuangTutor Indonesia. Seluruh hak cipta dilindungi.</span>
+      <span>Aman • Jadwal Real-Time • Pembayaran Non-Tunai</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler">
+    <button class="mnav-btn active" data-route="home">
+      <span class="mnav-ico" id="mnav-home"></span>
+      <span>Beranda</span>
+    </button>
+    <button class="mnav-btn" data-route="explore">
+      <span class="mnav-ico" id="mnav-explore"></span>
+      <span>Mentor</span>
+    </button>
+    <button class="mnav-btn" data-route="promos">
+      <span class="mnav-ico" id="mnav-promos"></span>
+      <span>Promo</span>
+    </button>
+    <button class="mnav-btn" data-route="bookings">
+      <span class="mnav-ico-wrap">
+        <span class="mnav-ico" id="mnav-bookings"></span>
+        <span class="mnav-badge hidden" id="mnav-booking-badge">0</span>
+      </span>
+      <span>Jadwal</span>
+    </button>
+    <button class="mnav-btn" data-route="profile">
+      <span class="mnav-ico" id="mnav-profile"></span>
+      <span>Akun</span>
+    </button>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Overlays -->
+  <div id="backdrop" class="backdrop hidden"></div>
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="drawer-root" class="drawer-root hidden" role="dialog" aria-modal="true"></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

@@ -1,9 +1,21 @@
 /* ==========================================================
-   RuangTutor — Data Statis & Konfigurasi Studi Kasus IMK/HCI
+   RuangTutor — Rich Production Dummy Dataset
+   100% Client-Side • Zero External Broken Image Links
    ========================================================== */
 
 window.RT_DATA = {
   cities: ["Semua Lokasi", "Banjarmasin", "Banjarbaru", "Martapura", "Online (Zoom/Meet)"],
+
+  categories: [
+    { id: "web", label: "Web Dev", subject: "Pemrograman Web", bg: "#E0F7FA", fg: "#00838F", ico: "💻" },
+    { id: "algo", label: "Algoritma", subject: "Algoritma & Struktur Data", bg: "#EDE9FE", fg: "#6D28D9", ico: "🧩" },
+    { id: "sql", label: "Basis Data", subject: "Basis Data SQL", bg: "#DCFCE7", fg: "#15803D", ico: "🗄️" },
+    { id: "math", label: "Kalkulus", subject: "Kalkulus & Statistika", bg: "#FEF3C7", fg: "#B45309", ico: "📐" },
+    { id: "uiux", label: "UI/UX", subject: "UI/UX & Figma", bg: "#FFE4E6", fg: "#BE123C", ico: "🎨" },
+    { id: "eng", label: "Inggris", subject: "Bahasa Inggris Akademik", bg: "#DBEAFE", fg: "#1D4ED8", ico: "📘" },
+    { id: "online", label: "Kelas Online", mode: "Online", bg: "#E0F2FE", fg: "#0369A1", ico: "🎥" },
+    { id: "promo", label: "Voucher", route: "promos", bg: "#FFF2EC", fg: "#EA580C", ico: "🏷️" }
+  ],
 
   subjects: [
     "Pemrograman Web",
@@ -14,331 +26,230 @@ window.RT_DATA = {
     "Bahasa Inggris Akademik"
   ],
 
-  modes: ["Semua", "Online", "Offline"],
+  packages: [
+    { id: 1, label: "1 Sesi", sub: "Fleksibel", mult: 1, discountPct: 0 },
+    { id: 4, label: "4 Sesi", sub: "Hemat 10%", mult: 4, discountPct: 10 },
+    { id: 8, label: "8 Sesi", sub: "Hemat 15%", mult: 8, discountPct: 15 }
+  ],
+
+  timeSlots: ["08.00", "09.00", "10.00", "11.00", "13.00", "14.00", "15.00", "16.00", "18.00", "19.00", "20.00", "21.00"],
 
   promos: [
     {
-      id: "p1",
       code: "BELAJAR25",
-      badge: "PROMO TERBATAS",
-      title: "Diskon 25% Sesi Pertama!",
-      subtitle: "Gunakan kode BELAJAR25 untuk semua mentor",
+      badge: "PENGGUNA BARU",
+      title: "Diskon 25% Sesi Pertama",
+      desc: "Potongan hingga Rp 35.000 untuk semua mentor tanpa minimum sesi.",
+      validUntil: "31 Des 2026",
       discountPercent: 25,
-      maxDiscount: 30000,
-      gradient: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #0EA5E9 100%)"
+      maxDiscount: 35000,
+      minHours: 1,
+      modeOnly: null,
+      gradient: "linear-gradient(135deg, #FF6B2C 0%, #F59E0B 100%)"
     },
     {
-      id: "p2",
       code: "UTSREADY",
-      badge: "PAKET UTS",
-      title: "Hemat 20% Persiapan Ujian",
-      subtitle: "Berlaku untuk booking minimal 2 jam",
+      badge: "PAKET UJIAN",
+      title: "Hemat 20% Persiapan UTS/UAS",
+      desc: "Potongan hingga Rp 50.000 khusus pemesanan minimal 2 jam atau paket.",
+      validUntil: "15 Jan 2027",
       discountPercent: 20,
-      maxDiscount: 40000,
-      gradient: "linear-gradient(135deg, #7C2D12 0%, #EA580C 60%, #F59E0B 100%)"
+      maxDiscount: 50000,
+      minHours: 2,
+      modeOnly: null,
+      gradient: "linear-gradient(135deg, #0B7A8A 0%, #0EA5B7 100%)"
     },
     {
-      id: "p3",
       code: "ONLINE15",
       badge: "KELAS DARING",
-      title: "Potongan 15% Sesi Online",
-      subtitle: "Belajar fleksibel dari kos tanpa macet",
+      title: "Diskon 15% Kelas Online",
+      desc: "Belajar fleksibel dari rumah lewat Zoom/Meet, maks. potongan Rp 25.000.",
+      validUntil: "20 Jan 2027",
       discountPercent: 15,
-      maxDiscount: 20000,
-      gradient: "linear-gradient(135deg, #064E3B 0%, #059669 60%, #10B981 100%)"
+      maxDiscount: 25000,
+      minHours: 1,
+      modeOnly: "Online",
+      gradient: "linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%)"
     },
     {
-      id: "p4",
-      code: "GRUPHEMAT",
-      badge: "BUNDLE TEMAN",
-      title: "Ajak Teman Lebih Murah 30%",
-      subtitle: "Maksimal 3 mahasiswa dalam 1 sesi privat",
-      discountPercent: 30,
-      maxDiscount: 45000,
-      gradient: "linear-gradient(135deg, #312E81 0%, #6366F1 60%, #8B5CF6 100%)"
-    },
-    {
-      id: "p5",
       code: "MEMBER10",
-      badge: "MEMBER SETIA",
-      title: "Cashback & Diskon Member 10%",
-      subtitle: "Otomatis aktif saat login akun Member",
+      badge: "MEMBER AKTIF",
+      title: "Diskon Member 10% Tiap Sesi",
+      desc: "Aktif otomatis untuk pengguna terdaftar saat tidak memakai kode lain.",
+      validUntil: "Berlaku Terus",
       discountPercent: 10,
+      maxDiscount: 20000,
+      minHours: 1,
+      modeOnly: null,
+      gradient: "linear-gradient(135deg, #065F46 0%, #10B981 100%)"
+    },
+    {
+      code: "GRUPHEMAT",
+      badge: "BELAJAR BARENG",
+      title: "Hemat 30% Sesi Kelompok",
+      desc: "Potongan hingga Rp 60.000 untuk booking minimal 3 jam bersama teman.",
+      validUntil: "31 Jan 2027",
+      discountPercent: 30,
+      maxDiscount: 60000,
+      minHours: 3,
+      modeOnly: null,
+      gradient: "linear-gradient(135deg, #6D28D9 0%, #8B5CF6 100%)"
+    },
+    {
+      code: "KAMPUSKU",
+      badge: "PROMO KAMPUS",
+      title: "Cashback & Potongan Rp 15.000",
+      desc: "Berlaku untuk seluruh mahasiswa dengan transaksi minimal Rp 50.000.",
+      validUntil: "28 Feb 2027",
+      discountPercent: 18,
       maxDiscount: 15000,
-      gradient: "linear-gradient(135deg, #1F2937 0%, #374151 60%, #F59E0B 140%)"
+      minHours: 1,
+      modeOnly: null,
+      gradient: "linear-gradient(135deg, #BE123C 0%, #F43F5E 100%)"
     }
   ],
 
   mentors: [
     {
-      id: "m1",
-      name: "Kak Rafi Pratama",
-      role: "Full-Stack Developer • S1 TI",
-      university: "Universitas Lambung Mangkurat",
-      city: "Banjarmasin",
-      distanceKm: 1.4,
-      rating: 4.9,
-      reviews: 84,
-      pricePerHour: 65000,
-      subjects: ["Pemrograman Web", "Basis Data SQL"],
-      modes: ["Online", "Offline"],
-      availableToday: true,
-      featured: true,
-      verified: true,
-      color: "#2563EB",
-      accent: "#DBEAFE",
-      initials: "RP",
-      mapX: 34,
-      mapY: 38,
-      experience: "4 tahun mengajar praktikum & proyek Laravel/JS",
-      locationDetail: "Coworking Kayutangi, Banjarmasin Utara",
-      facilities: ["Modul PDF", "Live Coding", "Rekaman Sesi", "Review Tugas"],
-      bio: "Membantu mahasiswa memahami HTML, CSS, JavaScript, PHP/Laravel, dan desain relasi MySQL secara praktis sampai proyek selesai.",
-      bookedSlots: ["09.00", "13.00", "14.00", "19.00"],
-      gallery: [
-        { label: "Sesi Live Coding Web", bg: "linear-gradient(135deg, #1E3A8A, #3B82F6)" },
-        { label: "Review Skema Database", bg: "linear-gradient(135deg, #0F172A, #1D4ED8)" },
-        { label: "Ruang Diskusi Kayutangi", bg: "linear-gradient(135deg, #1E40AF, #0EA5E9)" }
+      id: "m1", name: "Kak Rafi Pratama", initials: "RP", color: "#0B7A8A", bg: "#E0F7FA",
+      role: "Full-Stack Developer • S1 TI", university: "Universitas Lambung Mangkurat",
+      city: "Banjarmasin", distanceKm: 1.4, rating: 4.9, reviewsCount: 84, sessionsDone: 312,
+      pricePerHour: 65000, subjects: ["Pemrograman Web", "Basis Data SQL"], modes: ["Online", "Offline"],
+      availableToday: true, verified: true, experience: "4 tahun mengajar praktikum Web & Laravel",
+      locationDetail: "Coworking Kayutangi, Banjarmasin Utara", mapX: 28, mapY: 36,
+      facilities: ["Live Coding", "Modul PDF", "Review Tugas", "Rekaman Sesi"],
+      bio: "Membantu mahasiswa memahami HTML, CSS, JavaScript, PHP/Laravel, dan desain relasi MySQL secara terstruktur hingga proyek tugas besar tuntas.",
+      bookedSlots: ["09.00", "13.00", "19.00"],
+      reviews: [
+        { author: "Fadli M.", campus: "TI Sem. 5", rating: 5, date: "12 Des 2026", comment: "Penjelasan relasi database & JavaScript DOM mudah sekali dipahami." },
+        { author: "Sari N.", campus: "SI Sem. 3", rating: 5, date: "28 Nov 2026", comment: "Dibimbing sampai aplikasi web tugas UTS jalan tanpa error!" }
       ]
     },
     {
-      id: "m2",
-      name: "Kak Nadia Aulia",
-      role: "UI/UX Designer • Mentor Figma",
-      university: "Politeknik Negeri Banjarmasin",
-      city: "Banjarbaru",
-      distanceKm: 2.8,
-      rating: 4.8,
-      reviews: 62,
-      pricePerHour: 60000,
-      subjects: ["UI/UX & Figma", "Pemrograman Web"],
-      modes: ["Online", "Offline"],
-      availableToday: true,
-      featured: true,
-      verified: true,
-      color: "#D97706",
-      accent: "#FEF3C7",
-      initials: "NA",
-      mapX: 68,
-      mapY: 30,
-      experience: "3+ tahun di produk digital & Design Thinking",
-      locationDetail: "Kopi Literasi, Loktabat Selatan, Banjarbaru",
-      facilities: ["Template Figma", "Review Portofolio", "Feedback UX", "Sertifikat Mini"],
-      bio: "Spesialis membimbing riset pengguna, wireframe Lo-Fi/Hi-Fi, auto-layout Figma, hingga persiapan presentasi tugas IMK/HCI.",
-      bookedSlots: ["10.00", "11.00", "16.00", "20.00"],
-      gallery: [
-        { label: "Workshop Design Thinking", bg: "linear-gradient(135deg, #92400E, #F59E0B)" },
-        { label: "Prototyping Figma Interaktif", bg: "linear-gradient(135deg, #78350F, #EA580C)" },
-        { label: "Critique & Usability Test", bg: "linear-gradient(135deg, #B45309, #FBBF24)" }
+      id: "m2", name: "Kak Nadia Aulia", initials: "NA", color: "#C2410C", bg: "#FFEDD5",
+      role: "Product Designer • Mentor UI/UX", university: "Politeknik Negeri Banjarmasin",
+      city: "Banjarbaru", distanceKm: 2.6, rating: 4.9, reviewsCount: 67, sessionsDone: 248,
+      pricePerHour: 60000, subjects: ["UI/UX & Figma", "Pemrograman Web"], modes: ["Online", "Offline"],
+      availableToday: true, verified: true, experience: "3+ tahun praktisi UI/UX & Design Thinking",
+      locationDetail: "Kopi Literasi, Loktabat Selatan, Banjarbaru", mapX: 66, mapY: 28,
+      facilities: ["Template Figma", "Review Portofolio", "Feedback UX", "Tips Presentasi"],
+      bio: "Spesialis membimbing riset pengguna, wireframe Lo-Fi/Hi-Fi, Design System Figma, hingga penyusunan kajian hukum UX untuk UAS IMK.",
+      bookedSlots: ["10.00", "15.00", "20.00"],
+      reviews: [
+        { author: "Rina P.", campus: "TI Sem. 5", rating: 5, date: "19 Des 2026", comment: "Slide UAS IMK saya jadi jauh lebih rapi dan terstruktur." }
       ]
     },
     {
-      id: "m3",
-      name: "Kak Dimas Saputra",
-      role: "Data Analyst • Asisten Lab",
-      university: "UNISKA MAB",
-      city: "Banjarmasin",
-      distanceKm: 2.1,
-      rating: 4.7,
-      reviews: 51,
-      pricePerHour: 55000,
-      subjects: ["Basis Data SQL", "Kalkulus & Statistika"],
-      modes: ["Online", "Offline"],
-      availableToday: true,
-      featured: false,
-      verified: true,
-      color: "#059669",
-      accent: "#D1FAE5",
-      initials: "DS",
-      mapX: 52,
-      mapY: 64,
-      experience: "3 tahun asisten lab Basis Data & Statistika",
-      locationDetail: "Perpustakaan Kampus Adhyaksa, Banjarmasin",
+      id: "m3", name: "Kak Dimas Saputra", initials: "DS", color: "#047857", bg: "#D1FAE5",
+      role: "Data Analyst • Asisten Lab", university: "UNISKA MAB",
+      city: "Banjarmasin", distanceKm: 2.1, rating: 4.8, reviewsCount: 53, sessionsDone: 190,
+      pricePerHour: 55000, subjects: ["Basis Data SQL", "Kalkulus & Statistika"], modes: ["Online", "Offline"],
+      availableToday: true, verified: true, experience: "3 tahun asisten lab SQL & Statistika",
+      locationDetail: "Ruang Diskusi Adhyaksa, Banjarmasin", mapX: 46, mapY: 62,
       facilities: ["Latihan Soal", "Dataset Nyata", "Cheat Sheet SQL", "Q&A WA"],
-      bio: "Pendekatan sabar dan terstruktur untuk query SQL kompleks, normalisasi tabel, probabilitas, regresi, dan kalkulus dasar.",
-      bookedSlots: ["08.00", "12.00", "15.00", "18.00"],
-      gallery: [
-        { label: "Bedah Query & Normalisasi", bg: "linear-gradient(135deg, #065F46, #10B981)" },
-        { label: "Latihan Statistika UTS", bg: "linear-gradient(135deg, #064E3B, #059669)" }
+      bio: "Pendekatan sabar dan step-by-step untuk query JOIN, normalisasi tabel, probabilitas, regresi linear, dan kalkulus dasar.",
+      bookedSlots: ["08.00", "14.00", "18.00"],
+      reviews: [
+        { author: "Bima R.", campus: "TI Sem. 3", rating: 5, date: "05 Des 2026", comment: "Akhirnya paham normalisasi 1NF–3NF dan subquery SQL!" }
       ]
     },
     {
-      id: "m4",
-      name: "Kak Alya Rahmawati",
-      role: "Competitive Programmer",
-      university: "Universitas Lambung Mangkurat",
-      city: "Banjarbaru",
-      distanceKm: 3.6,
-      rating: 4.9,
-      reviews: 47,
-      pricePerHour: 70000,
-      subjects: ["Algoritma & Struktur Data", "Pemrograman Web"],
-      modes: ["Online", "Offline"],
-      availableToday: false,
-      featured: true,
-      verified: true,
-      color: "#7C3AED",
-      accent: "#EDE9FE",
-      initials: "AR",
-      mapX: 78,
-      mapY: 62,
-      experience: "Finalis Gemastik & mentor C++/Python",
-      locationDetail: "Study Space Q-Mall, Banjarbaru",
+      id: "m4", name: "Kak Alya Rahmawati", initials: "AR", color: "#6D28D9", bg: "#EDE9FE",
+      role: "Software Engineer • C++ & Python", university: "Universitas Lambung Mangkurat",
+      city: "Banjarbaru", distanceKm: 3.4, rating: 4.9, reviewsCount: 71, sessionsDone: 265,
+      pricePerHour: 70000, subjects: ["Algoritma & Struktur Data", "Pemrograman Web"], modes: ["Online", "Offline"],
+      availableToday: false, verified: true, experience: "Finalis Gemastik • Mentor Kompetisi Coding",
+      locationDetail: "Study Space Q-Mall, Banjarbaru", mapX: 80, mapY: 58,
       facilities: ["Tracing Kode", "Bank Soal", "Rekaman Sesi", "Roadmap Belajar"],
-      bio: "Menjelaskan logika array, linked list, tree, graph, dan rekursi dengan visualisasi sederhana agar mudah dipahami pemula.",
-      bookedSlots: ["09.00", "10.00", "11.00", "13.00", "14.00", "17.00", "19.00", "20.00"],
-      gallery: [
-        { label: "Visualisasi Struktur Data", bg: "linear-gradient(135deg, #4C1D95, #8B5CF6)" },
-        { label: "Debugging C++ & Python", bg: "linear-gradient(135deg, #312E81, #6366F1)" }
+      bio: "Mengurai konsep array, linked list, stack/queue, tree, graph, dan rekursi dengan ilustrasi sederhana agar cepat dikuasai.",
+      bookedSlots: ["09.00", "10.00", "13.00", "14.00", "16.00", "19.00", "20.00"],
+      reviews: [
+        { author: "Hendra W.", campus: "Ilkom Sem. 3", rating: 5, date: "14 Des 2026", comment: "Tracing rekursi & BFS/DFS langsung kebayang!" }
       ]
     },
     {
-      id: "m5",
-      name: "Kak Fajar Hidayat",
-      role: "English Academic Tutor",
-      university: "UIN Antasari Banjarmasin",
-      city: "Martapura",
-      distanceKm: 4.5,
-      rating: 4.8,
-      reviews: 39,
-      pricePerHour: 50000,
-      subjects: ["Bahasa Inggris Akademik"],
-      modes: ["Online", "Offline"],
-      availableToday: true,
-      featured: false,
-      verified: false,
-      color: "#DC2626",
-      accent: "#FEE2E2",
-      initials: "FH",
-      mapX: 22,
-      mapY: 72,
-      experience: "TOEFL 590 • Tutor presentasi & jurnal",
-      locationDetail: "Cafe Taman Cahaya Bumi, Martapura",
+      id: "m5", name: "Kak Fajar Hidayat", initials: "FH", color: "#BE123C", bg: "#FFE4E6",
+      role: "Academic English Tutor", university: "UIN Antasari Banjarmasin",
+      city: "Martapura", distanceKm: 4.5, rating: 4.8, reviewsCount: 41, sessionsDone: 158,
+      pricePerHour: 50000, subjects: ["Bahasa Inggris Akademik"], modes: ["Online", "Offline"],
+      availableToday: true, verified: true, experience: "TOEFL ITP 593 • Tutor Jurnal & Speaking",
+      locationDetail: "Cafe Taman Cahaya Bumi, Martapura", mapX: 20, mapY: 70,
       facilities: ["Proofread Paper", "Simulasi Speaking", "Modul Grammar", "Audio Latihan"],
-      bio: "Bantu mahasiswa membaca jurnal internasional, menyusun abstrak bahasa Inggris, dan latihan presentasi kelas tanpa gugup.",
-      bookedSlots: ["10.00", "14.00", "17.00"],
-      gallery: [
-        { label: "Latihan Academic Writing", bg: "linear-gradient(135deg, #7F1D1D, #EF4444)" },
-        { label: "Simulasi Presentasi Kelas", bg: "linear-gradient(135deg, #991B1B, #F97316)" }
+      bio: "Membantu mahasiswa memahami jurnal internasional, menyusun abstrak akademik, serta meningkatkan percaya diri saat presentasi bahasa Inggris.",
+      bookedSlots: ["10.00", "15.00"],
+      reviews: [
+        { author: "Lia K.", campus: "Manajemen Sem. 7", rating: 5, date: "02 Des 2026", comment: "Sangat membantu revisi abstrak skripsi dan latihan sidang!" }
       ]
     },
     {
-      id: "m6",
-      name: "Kak Sinta Maharani",
-      role: "Math & Algorithm Mentor",
-      university: "ITB (Alumni) • Online",
-      city: "Online (Zoom/Meet)",
-      distanceKm: 0.0,
-      rating: 5.0,
-      reviews: 109,
-      pricePerHour: 75000,
-      subjects: ["Kalkulus & Statistika", "Algoritma & Struktur Data"],
-      modes: ["Online"],
-      availableToday: true,
-      featured: true,
-      verified: true,
-      color: "#0284C7",
-      accent: "#E0F2FE",
-      initials: "SM",
-      mapX: 50,
-      mapY: 18,
-      experience: "5 tahun tutor online mahasiswa seluruh Indonesia",
-      locationDetail: "Google Meet / Zoom HD (Interactive Board)",
-      facilities: ["Papan Tulis Digital", "Rekaman HD", "Latihan PDF", "Konsultasi PR"],
-      bio: "Menyederhanakan materi kalkulus, aljabar linear, dan analisis kompleksitas algoritma agar siap menghadapi UTS & UAS.",
-      bookedSlots: ["08.00", "13.00", "16.00", "20.00"],
-      gallery: [
-        { label: "Interactive Whiteboard Class", bg: "linear-gradient(135deg, #0C4A6E, #0EA5E9)" },
-        { label: "Pembahasan Soal UAS", bg: "linear-gradient(135deg, #075985, #38BDF8)" }
+      id: "m6", name: "Kak Sinta Maharani", initials: "SM", color: "#0369A1", bg: "#E0F2FE",
+      role: "Math & Algorithm Specialist", university: "Alumni ITB • Kelas Online",
+      city: "Online (Zoom/Meet)", distanceKm: 0, rating: 5.0, reviewsCount: 109, sessionsDone: 420,
+      pricePerHour: 75000, subjects: ["Kalkulus & Statistika", "Algoritma & Struktur Data"], modes: ["Online"],
+      availableToday: true, verified: true, experience: "5 tahun tutor online mahasiswa se-Indonesia",
+      locationDetail: "Google Meet / Zoom HD + Papan Digital", mapX: 52, mapY: 18,
+      facilities: ["Papan Digital HD", "Rekaman Video", "Modul Latihan", "Konsultasi PR"],
+      bio: "Menyederhanakan materi kalkulus lanjut, aljabar linear, dan analisis kompleksitas algoritma untuk persiapan UTS/UAS.",
+      bookedSlots: ["08.00", "13.00", "20.00"],
+      reviews: [
+        { author: "Taufik A.", campus: "TI Sem. 1", rating: 5, date: "20 Des 2026", comment: "Kalkulus terasa gampang! Papan tulis digitalnya jelas banget." }
+      ]
+    },
+    {
+      id: "m7", name: "Kak Bagas Nugroho", initials: "BN", color: "#1D4ED8", bg: "#DBEAFE",
+      role: "Backend Engineer • Node & MySQL", university: "Universitas Lambung Mangkurat",
+      city: "Banjarmasin", distanceKm: 1.9, rating: 4.7, reviewsCount: 38, sessionsDone: 142,
+      pricePerHour: 60000, subjects: ["Pemrograman Web", "Basis Data SQL"], modes: ["Online", "Offline"],
+      availableToday: true, verified: true, experience: "3 tahun membangun REST API & deploy cloud",
+      locationDetail: "Perpustakaan Daerah, Banjarmasin", mapX: 38, mapY: 48,
+      facilities: ["Debug Live", "Struktur API", "Git & Deploy", "Ringkasan PDF"],
+      bio: "Cocok untuk mahasiswa yang sedang mengerjakan proyek backend, autentikasi, query optimization, maupun deploy ke GitHub/hosting.",
+      bookedSlots: ["11.00", "16.00", "21.00"],
+      reviews: [
+        { author: "Yoga S.", campus: "TI Sem. 6", rating: 5, date: "10 Des 2026", comment: "Deploy & struktur folder project langsung rapi." }
+      ]
+    },
+    {
+      id: "m8", name: "Kak Putri Ramadhani", initials: "PR", color: "#0F766E", bg: "#CCFBF1",
+      role: "UX Researcher & Design Tutor", university: "Online (Zoom/Meet)",
+      city: "Online (Zoom/Meet)", distanceKm: 0, rating: 4.9, reviewsCount: 44, sessionsDone: 175,
+      pricePerHour: 58000, subjects: ["UI/UX & Figma", "Bahasa Inggris Akademik"], modes: ["Online"],
+      availableToday: true, verified: true, experience: "3 tahun UX Research di startup edukasi",
+      locationDetail: "Zoom Meeting HD", mapX: 60, mapY: 44,
+      facilities: ["Panduan Riset", "Review Persona", "Usability Test", "Slide Feedback"],
+      bio: "Membantu menyusun Empathy Map, User Persona, POV, HMW, dan pengujian usability yang tajam untuk laporan tugas maupun lomba.",
+      bookedSlots: ["09.00", "14.00"],
+      reviews: [
+        { author: "Dewi A.", campus: "SI Sem. 5", rating: 5, date: "17 Des 2026", comment: "Review usability testing-nya detail & langsung bisa dipakai!" }
+      ]
+    },
+    {
+      id: "m9", name: "Kak Reza Mahendra", initials: "RM", color: "#B45309", bg: "#FEF3C7",
+      role: "Statistika & Python Data Mentor", university: "Politeknik Negeri Banjarmasin",
+      city: "Banjarbaru", distanceKm: 3.1, rating: 4.8, reviewsCount: 49, sessionsDone: 188,
+      pricePerHour: 62000, subjects: ["Kalkulus & Statistika", "Algoritma & Struktur Data"], modes: ["Online", "Offline"],
+      availableToday: true, verified: true, experience: "Asisten dosen Statistika & Data Mining",
+      locationDetail: "Ruang Belajar Simpang Empat, Banjarbaru", mapX: 74, mapY: 40,
+      facilities: ["Notebook Python", "Latihan Ujian", "Interpretasi Data", "Q&A Tugas"],
+      bio: "Belajar statistika inferensial, uji hipotesis, regresi, dan pengolahan data Python dari nol secara aplikatif.",
+      bookedSlots: ["10.00", "18.00"],
+      reviews: [
+        { author: "Nisa F.", campus: "Statistika Sem. 4", rating: 5, date: "08 Des 2026", comment: "Uji-t & ANOVA jadi masuk akal banget." }
       ]
     }
   ],
 
-  timeSlots: [
-    "08.00", "09.00", "10.00", "11.00", "12.00", "13.00", "14.00",
-    "15.00", "16.00", "17.00", "18.00", "19.00", "20.00", "21.00"
+  testimonials: [
+    { name: "Rina Pratiwi", role: "TI Semester 5 • ULM", text: "Cari mentor untuk review proyek web & slide IMK jadi super cepat. Jadwal langsung kelihatan tanpa harus chat satu-satu." },
+    { name: "Fadli Maulana", role: "SI Semester 3 • Poliban", text: "Fitur slot jam & pembayaran QRIS-nya enak banget, beres kurang dari 1 menit dan langsung dapat E-Tiket QR." },
+    { name: "Nisa Febrianti", role: "Ilkom Semester 4 • UNISKA", text: "Harganya ramah mahasiswa, apalagi kalau ambil paket 4 sesi + kode promo. Sangat membantu menjelang UAS!" }
   ],
 
-  defaultMember: {
-    name: "Aulia Rahman",
+  defaultUser: {
+    name: "Dhea Arimbi",
+    email: "dhea@mahasiswa.ac.id",
     phone: "081234567890",
-    email: "aulia.rahman@mhs.ac.id",
-    campus: "Semester 5 — Teknik Informatika",
+    campus: "Semester 5 • Teknik Informatika",
     balance: 250000
-  },
-
-  initialNotifications: [
-    {
-      id: "n1",
-      title: "Diskon 25% Sesi Pertama!",
-      body: "Pakai kode BELAJAR25 sebelum akhir minggu ini.",
-      time: "10 mnt lalu",
-      unread: true
-    },
-    {
-      id: "n2",
-      title: "Slot Malam Kak Rafi Tersedia",
-      body: "Tersisa jadwal pukul 20.00 & 21.00 hari ini.",
-      time: "1 jam lalu",
-      unread: true
-    },
-    {
-      id: "n3",
-      title: "Tips Persiapan UAS IMK",
-      body: "Cek mentor UI/UX & Figma untuk review slide presentasi.",
-      time: "Kemarin",
-      unread: false
-    }
-  ],
-
-  userFlowSteps: [
-    { no: 1, title: "Buka Aplikasi", desc: "User membuka RuangTutor dan melihat promo serta rekomendasi mentor." },
-    { no: 2, title: "Cari & Filter Mentor", desc: "User memfilter berdasarkan lokasi, mata kuliah, mode belajar, dan harga." },
-    { no: 3, title: "Pilih Mentor", desc: "User menekan kartu mentor yang sesuai dari tampilan List atau Peta." },
-    { no: 4, title: "Lihat Detail & Jadwal", desc: "User memeriksa profil, ulasan, tarif, tanggal, dan slot jam kosong." },
-    { no: 5, title: "Klik Booking Sesi", desc: "User menekan tombol sticky Booking Sesi untuk memulai pemesanan." },
-    { no: 6, title: "Verifikasi Login / Tamu", desc: "Jika belum login, user mengisi data tamu atau masuk sebagai Member." },
-    { no: 7, title: "Rincian & Kode Promo", desc: "Sistem menampilkan ringkasan biaya, diskon promo, dan metode bayar." },
-    { no: 8, title: "Pembayaran Non-Tunai", desc: "User membayar lewat QRIS, GoPay, OVO, atau Transfer Bank." },
-    { no: 9, title: "Notifikasi & E-Tiket QR", desc: "Konfirmasi berhasil, suara chime, toast, dan E-Tiket QR terbit otomatis." }
-  ],
-
-  uxLaws: [
-    { name: "Fitts's Law", usage: "Tombol sticky lebar di bawah layar, bottom nav, dan kontrol pin peta.", benefit: "Mempercepat jangkauan jempol di thumb zone dan menekan risiko salah ketuk." },
-    { name: "Hick's Law", usage: "Filter dipecah ke bottom sheet/drawer terpisah & checkout bertahap.", benefit: "Mengurangi beban kognitif saat memilih mentor dan jadwal." },
-    { name: "Jakob's Law", usage: "Bottom nav 3 tab, ikon standar, kartu mentor & E-Tiket QR yang familier.", benefit: "Pengguna langsung paham alur aplikasi tanpa kurva belajar panjang." },
-    { name: "Postel's Law", usage: "Fallback localStorage dengan try/catch, fallback clipboard & validasi ramah.", benefit: "Aplikasi tetap stabil terhadap variasi input dan lingkungan browser." },
-    { name: "Tesler's Law", usage: "Hitung jarak/ETA otomatis, kunci slot terpesan, hitung diskon & autofill member.", benefit: "Kompleksitas logika ditangani sistem, pengguna fokus pada keputusan inti." },
-    { name: "Von Restorff Effect", usage: "Titik merah notifikasi, badge jarak, dan CTA oranye-emas menonjol.", benefit: "Elemen aksi & informasi kritis cepat dipindai mata." },
-    { name: "Peak–End Rule", usage: "Layar sukses dengan centang besar, status lunas, E-Tiket QR & suara chime.", benefit: "Memberi kesan akhir yang jelas, aman, dan memuaskan setelah transaksi." },
-    { name: "Aesthetic–Usability Effect", usage: "Header navy kontras tinggi, aksen amber, tipografi Inter & kartu rapi.", benefit: "Membangun kepercayaan dan toleransi lebih tinggi terhadap interaksi." },
-    { name: "Miller's Law", usage: "Chunking informasi di kartu mentor, kalender 7 kolom & grid slot jam.", benefit: "Informasi mudah dipindai dan diingat dalam kapasitas kerja memori." },
-    { name: "Gestalt Principles", usage: "Kartu putih di atas kanvas #F4F6FB, spasi rapat label-input, backdrop modal.", benefit: "Memperjelas hubungan antar elemen tanpa teks instruksi berlebihan." }
-  ],
-
-  uiCategoriesSummary: [
-    { category: "1. Fondasi, Wadah & Struktur Konten", count: 4, pct: "17,4%" },
-    { category: "2. Tombol & Pemicu Aksi", count: 3, pct: "13,0%" },
-    { category: "3. Kontrol Input & Pemilihan Data", count: 5, pct: "21,7%" },
-    { category: "4. Navigasi & Sistem Menu", count: 4, pct: "17,4%" },
-    { category: "5. Overlay & Tampilan Sekunder", count: 3, pct: "13,0%" },
-    { category: "6. Umpan Balik, Status & Bantuan", count: 4, pct: "17,4%" }
-  ],
-
-  persona: {
-    name: "Nadia Putri (20 th)",
-    role: "Mahasiswa Semester 5 — Teknik Informatika",
-    location: "Banjarmasin",
-    bio: "Aktif kuliah dan organisasi, sering kesulitan memahami materi praktikum & kalkulus menjelang UTS/UAS. Butuh mentor privat terpercaya dengan jadwal jelas dan pembayaran non-tunai.",
-    goals: [
-      "Menemukan mentor sesuai mata kuliah & budget mahasiswa.",
-      "Melihat jadwal kosong real-time tanpa chat satu per satu.",
-      "Membayar secara non-tunai dan mendapat bukti jadwal jelas."
-    ],
-    pains: [
-      "Informasi tarif & ketersediaan mentor tidak transparan.",
-      "Sering bentrok jadwal atau mentor tidak membalas chat.",
-      "Khawatir salah memilih mentor yang tidak cocok gaya mengajarnya."
-    ]
   }
 };
