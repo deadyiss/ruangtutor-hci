@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>RuangTutor — Booking Mentor & Kelas Privat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Presenter / Prototype Control Bar (Memudahkan demo UAS) -->
+  <div class="proto-bar" id="proto-bar">
+    <div class="proto-bar-inner">
+      <div class="proto-brand">
+        <span class="proto-dot" id="proto-status-dot"></span>
+        <span class="proto-title">RuangTutor <b>Prototype</b></span>
+      </div>
+      <div class="proto-pills" id="proto-pills">
+        <button class="proto-pill" data-action="jump" data-screen="home">Home</button>
+        <button class="proto-pill" data-action="jump" data-screen="search">Cari Mentor</button>
+        <button class="proto-pill" data-action="jump" data-screen="detail" data-id="m1">Detail</button>
+        <button class="proto-pill" data-action="jump" data-screen="checkout">Checkout</button>
+        <button class="proto-pill" data-action="jump" data-screen="bookings">Booking</button>
+        <button class="proto-pill" data-action="jump" data-screen="profile">Profil</button>
+        <button class="proto-pill proto-accent" data-action="open-flow">User Flow 1–9</button>
+        <button class="proto-pill proto-accent" data-action="open-ux">UX Case Study</button>
+        <button class="proto-pill proto-toggle" id="proto-mode-toggle" data-action="toggle-auth">Mode: Guest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Snackbar Notification (Atas Layar) -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Mobile Web Frame (max-width: 420px) -->
+  <div class="viewport-stage">
+    <div id="app-root" class="mobile-frame">
+      <!-- Dynamic screen content rendered by app.js -->
+      <main id="screen-content" class="screen-content"></main>
+
+      <!-- Bottom Navigation Bar (Sticky) -->
+      <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-nav="home">
+          <span class="nav-icon" id="nav-icon-home"></span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" data-nav="bookings">
+          <span class="nav-icon-wrap">
+            <span class="nav-icon" id="nav-icon-bookings"></span>
+            <span class="nav-badge hidden" id="nav-booking-badge">0</span>
+          </span>
+          <span class="nav-label">Booking</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+          <span class="nav-icon" id="nav-icon-profile"></span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+
+      <!-- Overlay Backdrop + Containers (Bottom Sheet / Modal / Drawer) -->
+      <div id="overlay-backdrop" class="overlay-backdrop hidden"></div>
+      <div id="bottom-sheet" class="bottom-sheet hidden" role="dialog" aria-modal="true"></div>
+      <div id="modal-dialog" class="modal-dialog hidden" role="dialog" aria-modal="true"></div>
+      <div id="drawer-panel" class="drawer-panel hidden" role="dialog" aria-modal="true"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
